@@ -1,8 +1,6 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../../pages/HomePage';
+import { expect, test } from '../../fixtures';
 
-test('lists products on the home page', async ({ page }) => {
-  const homePage = new HomePage(page);
+test('lists products on the home page', async ({ homePage }) => {
   await homePage.goto();
 
   await expect(homePage.productNames.first()).toBeVisible();
