@@ -8,6 +8,7 @@
     "tests/**/*.ts",
     "pages/**/*.ts",
     "fixtures/**/*.ts",
+    "api/**/*.ts",
     "config/**/*.ts",
     "playwright.config.ts"
   ]
