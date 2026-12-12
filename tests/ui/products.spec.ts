@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '../../pages/HomePage';
 
 test('lists products on the home page', async ({ page }) => {
-  await page.goto('/');
+  const homePage = new HomePage(page);
+  await homePage.goto();
 
-  await expect(page.getByTestId('product-name').first()).toBeVisible();
-  await expect(page.getByTestId('product-name')).not.toHaveCount(0);
+  await expect(homePage.productNames.first()).toBeVisible();
 });
