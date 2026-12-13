@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { defineConfig, devices } from '@playwright/test';
 import { env } from './config/env';
 
@@ -39,21 +40,32 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    // Logs in once through the UI and saves the session for tests that opt in.
+    // Only one browser is needed for this setup, as the storage state is shared across browsers.
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
     {
       name: 'chromium',
       testMatch: '**/ui/**/*.spec.ts',
+      dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
       testMatch: '**/ui/**/*.spec.ts',
+      dependencies: ['setup'],
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
       testMatch: '**/ui/**/*.spec.ts',
+      dependencies: ['setup'],
       use: { ...devices['Desktop Safari'] },
     },
 
