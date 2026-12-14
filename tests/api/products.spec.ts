@@ -1,7 +1,7 @@
 import type { Paginated, Product } from '../../api/ApiClient';
 import { expect, test } from '../../fixtures';
 
-test('lists products with pagination metadata', async ({ api }) => {
+test('lists products with pagination metadata', { tag: ['@smoke', '@api'] }, async ({ api }) => {
     const response = await api.getProducts();
     expect(response.status()).toBe(200);
 

@@ -2,7 +2,7 @@ import { getUser, authFile } from '../../config/env';
 import { expect, test } from '../../fixtures';
 
 test.describe('Login', () => {
-  test('signs in with valid credentials', async ({ page, loginPage }) => {
+  test('signs in with valid credentials', { tag: ['@smoke', '@ui'] }, async ({ page, loginPage }) => {
     const { email, password } = getUser();
 
     await loginPage.goto();
@@ -12,7 +12,7 @@ test.describe('Login', () => {
     await expect(page.getByTestId('page-title')).toContainText('My account');
   });
 
-  test('shows an error for an incorrect password', async ({ page, loginPage }) => {
+  test('shows an error for an incorrect password', { tag: ['@ui'] }, async ({ page, loginPage }) => {
     const { email, password } = getUser();
     
     await loginPage.goto();
@@ -24,7 +24,7 @@ test.describe('Login', () => {
 
   test.describe('with a saved session', () => {
     test.use({ storageState: authFile });
-    test('opens the account page without logging in again', async ({ page }) => {
+    test('opens the account page without logging in again', { tag: ['@ui'] }, async ({ page }) => {
       await page.goto('/account');
 
       await expect(page).toHaveURL('/account');
